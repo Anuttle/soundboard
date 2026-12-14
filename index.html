@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classroom Soundboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔊</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>🔊 Classroom Soundboard</h1>
+    <div class="controls">
+      <label class="volume">🔈 <input id="volume" type="range" min="0" max="1" step="0.05" aria-label="Volume"> 🔊</label>
+      <button id="stop" class="stop" title="Stop all sounds (Esc)">⏹ Stop all</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Sound effects</h2>
+      <div id="builtin" class="grid"></div>
+    </section>
+
+    <section id="class-section" hidden>
+      <h2>Class sounds <small>from the sounds folder</small></h2>
+      <div id="class" class="grid"></div>
+    </section>
+
+    <section>
+      <h2>My sounds <small>saved in this browser</small></h2>
+      <div id="mine" class="grid"></div>
+    </section>
+  </main>
+
+  <p class="hint">Tip: press the key shown on a button to play it. <kbd>Esc</kbd> stops everything.</p>
+
+  <dialog id="dialog">
+    <form id="form">
+      <h2 id="dialog-title">Add a sound</h2>
+      <label>Name
+        <input id="f-name" required maxlength="30" placeholder="Great job!" autocomplete="off">
+      </label>
+      <label>Emoji <span class="optional">(optional)</span>
+        <input id="f-emoji" maxlength="8" placeholder="👍" autocomplete="off">
+      </label>
+      <fieldset>
+        <legend>Sound</legend>
+        <label class="file-btn">📁 Choose a file
+          <input id="f-file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.webm,.flac" hidden>
+        </label>
+        <button type="button" id="f-record">🎙️ Record</button>
+        <button type="button" id="f-preview" disabled>▶ Preview</button>
+        <p id="f-status" class="status">No sound chosen yet.</p>
+      </fieldset>
+      <menu>
+        <button type="button" id="f-delete" class="danger" hidden>Delete</button>
+        <button type="button" id="f-cancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
